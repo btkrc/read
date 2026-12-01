@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ZReader · Bring reading back to its roots. Refined Chinese typography · Fully offline · Lightweight and open source · TXT / EPUB">
+  <title>ZReader · Bring reading back to its roots</title>
+  <link rel="canonical" href="https://read.zkryn.com/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://read.zkryn.com/">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #faf9f7;
+      --text: #181818;
+      --muted: #585858;
+      --line: #8a8a8a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #151515;
+        --text: #fafafa;
+        --muted: #ababab;
+        --line: #767676;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .875rem clamp(1rem, 3.5vw, 3rem);
+    }
+
+    .brand {
+      font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+      font-weight: 600;
+      letter-spacing: -.035em;
+    }
+
+    header a {
+      display: inline-grid;
+      place-items: center;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    header a:hover { text-decoration: underline; }
+
+    :is(a, button):focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+      border-radius: .25rem;
+    }
+
+    main {
+      display: grid;
+      place-items: center;
+      padding: clamp(2rem, 7vh, 5rem) 1rem;
+      text-align: center;
+    }
+
+    h1, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(3.25rem, 9vw, 6rem);
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+
+    .tagline {
+      margin-top: clamp(1rem, 3vh, 1.75rem);
+      font-size: clamp(1.625rem, 4.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .features, .formats, footer { color: var(--muted); }
+
+    .features {
+      margin-top: clamp(1.75rem, 5vh, 3.25rem);
+      font-size: clamp(.875rem, 2.5vw, 1.125rem);
+      text-wrap: balance;
+    }
+
+    .features span { white-space: nowrap; }
+
+    .formats { margin-top: .5rem; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .75rem;
+      margin-top: clamp(2rem, 6vh, 3.5rem);
+    }
+
+    .action {
+      display: inline-block;
+      padding: .75rem clamp(.875rem, 2.4vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: .625rem;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-weight: 550;
+      text-decoration: none;
+    }
+
+    .primary {
+      border-color: var(--text);
+      background: var(--text);
+      color: var(--page);
+    }
+
+    button.action { cursor: pointer; }
+
+    .downloads {
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-block;
+      justify-self: start;
+      width: max-content;
+      min-width: anchor-size(width);
+      padding: .375rem;
+      border: 1px solid var(--line);
+      border-radius: .625rem;
+      background: var(--page);
+      color: var(--text);
+    }
+
+    @supports (position-area: bottom span-right) {
+      .downloads { margin: .375rem 0; }
+    }
+
+    .downloads a { display: block; padding: .625rem; color: inherit; }
+    .downloads a:not([href]) { color: var(--muted); }
+
+    footer {
+      padding: 1rem;
+      font-size: .875rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">ZReader</span>
+    <a href="../index.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
+  </header>
+
+  <main>
+    <div>
+      <h1>ZReader</h1>
+      <p class="tagline">Bring reading back to its roots</p>
+      <p class="features"><span>Refined Chinese typography</span> <span>· Fully offline</span> <span>· Lightweight and open source</span></p>
+      <p class="formats">TXT / EPUB</p>
+      <div class="actions">
+        <button class="action primary" type="button" popovertarget="android-download">Download for Android</button>
+        <a id="source-code" class="action" href="https://zkryn.com">View source</a>
+      </div>
+      <dialog id="android-download" class="downloads" popover aria-label="Download for Android">
+        <a id="download-github" href="https://github.com/btkrc/ZReader/releases/latest/download/ZReader.apk">GitHub</a>
+        <!-- 确定 Gitee 镜像地址后添加 href。 -->
+        <a id="download-gitee">Gitee mirror</a>
+      </dialog>
+    </div>
+  </main>
+
+  <footer lang="en">Designed by Zekalryn</footer>
+</body>
+</html>
